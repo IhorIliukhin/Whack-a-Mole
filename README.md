@@ -2,7 +2,7 @@
 
 A reaction-time mini-game built with **Angular 21**
 
-**[Live Demo](#)** <!-- replace with deployed URL -->
+**[Live Demo](https://ihoriliukhin.github.io/Whack-a-Mole/)**
 
 ## How to Play
 
@@ -35,7 +35,7 @@ Open [http://localhost:4200](http://localhost:4200)
 ```
 src/app/game/
 ├── models/
-│   └── game.models.ts        # CellState enum, Cell/GameState interfaces, constants
+│   └── game.models.ts        # CellState (as const), Cell/GameState interfaces, constants
 ├── services/
 │   └── game.service.ts       # All state (single signal) + game logic
 │   └── game.service.spec.ts  # Unit tests for game logic
@@ -46,9 +46,18 @@ src/app/game/
 └── game.component.*          # Smart component — orchestrates everything
 ```
 
+## Key Decisions
+
+- **Zoneless** — no `zone.js`, production bundle ~50 kB transfer
+- **Single signal store** — one `signal<GameState>` with `computed()` projections, no external state library
+- **Smart/Dumb components** — only `GameComponent` injects the service, children communicate via `input()`/`output()`
+- **`as const` over enum** — zero runtime overhead, better tree-shaking
+- **OnPush everywhere** — all components use `ChangeDetectionStrategy.OnPush`
+- **`DestroyRef.onDestroy()`** — timer cleanup without implementing `OnDestroy`
+
 ## Tech Stack
 
-- Angular 21
-- TypeScript strict mode — no `zone.js` dependency
+- Angular 21 (standalone, zoneless, signals, new control flow)
+- TypeScript strict mode
 - CSS custom properties + CSS Grid
-- Karma + Jasmine for testing (`jasmine.clock()` for timer tests — no Zone.js needed)
+- Karma + Jasmine (`jasmine.clock()` for timer tests — no zone.js needed)
