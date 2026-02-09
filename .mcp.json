@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "angular-cli": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@angular/cli", "mcp", "-E", "build", "-E", "test", "-E", "devserver.start", "-E", "devserver.stop", "-E", "devserver.wait_for_build", "-E", "e2e", "-E", "modernize"]
+    }
+  }
+}
