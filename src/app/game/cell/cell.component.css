@@ -1,0 +1,55 @@
+:host {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  border-radius: var(--radius-sm);
+  border: none;
+  display: block;
+  transition:
+    background var(--transition-normal),
+    box-shadow var(--transition-normal),
+    transform var(--transition-fast);
+  cursor: default;
+}
+
+:host(.cell--default) {
+  background: var(--color-cell-default);
+}
+
+:host(.cell--default):hover {
+  background: var(--color-cell-default-hover);
+}
+
+:host(.cell--active) {
+  background: var(--color-cell-active);
+  box-shadow:
+    0 0 16px var(--color-cell-active-glow),
+    0 0 4px var(--color-cell-active-glow);
+  animation: pulse 0.8s ease-in-out infinite alternate;
+}
+
+:host(.cell--clickable) {
+  cursor: pointer;
+}
+
+:host(.cell--clickable):hover {
+  transform: scale(1.1);
+}
+
+:host(.cell--success) {
+  background: var(--color-cell-success);
+}
+
+:host(.cell--failed) {
+  background: var(--color-cell-failed);
+}
+
+@keyframes pulse {
+  from {
+    box-shadow: 0 0 8px var(--color-cell-active-glow);
+  }
+  to {
+    box-shadow:
+      0 0 20px var(--color-cell-active-glow),
+      0 0 6px var(--color-cell-active-glow);
+  }
+}

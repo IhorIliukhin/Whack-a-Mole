@@ -1,0 +1,100 @@
+:root {
+  --color-bg: #0f1117;
+  --color-surface: #1a1d27;
+  --color-surface-alt: #232736;
+  --color-text: #e8eaed;
+  --color-text-muted: #9aa0b0;
+  --color-border: #2d3144;
+
+  --color-cell-default: #2563eb;
+  --color-cell-default-hover: #3b82f6;
+  --color-cell-active: #eab308;
+  --color-cell-active-glow: rgba(234, 179, 8, 0.35);
+  --color-cell-success: #22c55e;
+  --color-cell-failed: #ef4444;
+
+  --color-player: #22c55e;
+  --color-computer: #ef4444;
+
+  --color-btn-primary: #6366f1;
+  --color-btn-primary-hover: #818cf8;
+  --color-btn-start: #22c55e;
+  --color-btn-start-hover: #16a34a;
+  --color-btn-disabled: #374151;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+
+  --cell-size: clamp(1.5rem, 6vmin, 3rem);
+  --cell-gap: clamp(2px, 0.4vmin, 0.25rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    'Inter',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.5rem;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    transform var(--transition-fast);
+  letter-spacing: 0.01em;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  background: var(--color-btn-disabled);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--color-btn-primary);
+  color: #fff;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--color-btn-primary-hover);
+}
+
+.btn--start {
+  background: var(--color-btn-start);
+  color: #fff;
+}
+
+.btn--start:hover:not(:disabled) {
+  background: var(--color-btn-start-hover);
+}

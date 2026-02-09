@@ -1,0 +1,46 @@
+<main class="game">
+  <header class="game__header">
+    <h1 class="game__title">Reaction Grid</h1>
+
+    <div class="game__controls">
+      <label class="game__delay-label" for="delay-input"> Delay (ms) </label>
+      <input
+        id="delay-input"
+        class="game__delay-input"
+        type="number"
+        [readonly]="game.isRunning()"
+        [formControl]="delayControl"
+        [attr.aria-invalid]="delayControl.invalid"
+        aria-describedby="delay-hint"
+      />
+      @if (delayControl.invalid && delayControl.touched) {
+        <span id="delay-hint" class="game__delay-error" role="alert">
+          Enter an integer between {{ MIN_DELAY_MS }}–{{ MAX_DELAY_MS }}
+        </span>
+      }
+
+      @let isDelayValid = delayControlStatusChanges$ | async;
+      <button
+        class="btn btn--start"
+        [disabled]="isDelayValid === 'INVALID' || game.isRunning()"
+        (click)="game.startGame(delayControl.value)"
+      >
+        {{ isRunning() }}
+      </button>
+    </div>
+
+    <app-scoreboard [playerScore]="game.playerScore()" [computerScore]="game.computerScore()" />
+  </header>
+
+  <app-grid [cells]="game.cells()" (cellClicked)="game.clickCell($event)" />
+
+  @if (game.isGameOver() && game.winner(); as winner) {
+    <app-result-modal
+      [winner]="winner"
+      [playerScore]="game.playerScore()"
+      [computerScore]="game.computerScore()"
+      (playAgain)="game.startGame(delayControl.value)"
+      (close)="game.resetGame()"
+    />
+  }
+</main>

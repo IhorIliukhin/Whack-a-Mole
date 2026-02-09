@@ -1,0 +1,19 @@
+<div class="modal-card" (click)="$event.stopPropagation()">
+  <button class="modal-card__close" (click)="close.emit()">&times;</button>
+
+  <h2 id="modal-title" class="modal-card__title">
+    @if (winner() === 'Player') {
+      You Win!
+    } @else {
+      Computer Wins!
+    }
+  </h2>
+
+  <p class="modal-card__score">
+    <span class="modal-card__score-player">{{ playerScore() }}</span>
+    <span class="modal-card__score-sep">&ndash;</span>
+    <span class="modal-card__score-computer">{{ computerScore() }}</span>
+  </p>
+
+  <button #playAgainBtn class="btn btn--primary" (click)="playAgain.emit()">Play Again</button>
+</div>
